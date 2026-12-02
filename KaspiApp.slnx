@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="KaspiApp.Tests/KaspiApp.Tests.csproj" />
+  <Project Path="KaspiApp/KaspiApp.csproj" />
+</Solution>
