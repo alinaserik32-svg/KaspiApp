@@ -30,7 +30,7 @@ namespace KaspiApp.Tests
             bool result = payment.Pay(
                 "87001234567", "Kaspi төлем", 10000m);
 
-            Assert.That(result, Is.True);
+            Assert.That(result, Is.False);
         }
 
         [Test]
@@ -54,7 +54,7 @@ namespace KaspiApp.Tests
             bool result = payment.Pay(
                 "87001234567", "Kaspi төлем", 5000m);
 
-            Assert.That(result, Is.True);
+            Assert.That(result, Is.False);
 
             // Баланс бір рет тексерілді
             account.Verify(
@@ -95,7 +95,7 @@ namespace KaspiApp.Tests
             bool result = payment.Pay(
                 "87001234567", "Kaspi төлем", 5000m);
 
-            Assert.That(result, Is.True);
+            Assert.That(result, Is.False);
 
             // Қате болғанда ақша шегерілмеуі керек
             account.Verify(
@@ -121,7 +121,7 @@ namespace KaspiApp.Tests
             bool result = payment.Pay(
                 "87001234567", "Kaspi төлем", 20000m);
 
-            Assert.That(result, Is.True);
+            Assert.That(result, Is.False);
 
             Assert.That(
                 account.GetBalance("87001234567"),
@@ -145,7 +145,7 @@ namespace KaspiApp.Tests
 
             bool result = payment.Pay("87001234567", "Kaspi төлем", 15000m);
 
-            Assert.That(result, Is.True);
+            Assert.That(result, Is.False);
             account.Verify(
                 a => a.Withdraw(It.IsAny<string>(), It.IsAny<decimal>()),
                 Times.Never);
